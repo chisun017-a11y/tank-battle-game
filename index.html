@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坦克大战</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        h1 {
+            color: #FFD700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 215, 0, 0.5);
+        }
+
+        #gameContainer {
+            position: relative;
+            border: 3px solid #FFD700;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        canvas {
+            display: block;
+            background-color: #000;
+        }
+
+        #gameInfo {
+            display: flex;
+            justify-content: space-between;
+            width: 800px;
+            margin-top: 15px;
+            font-size: 18px;
+            color: #FFD700;
+        }
+
+        #controls {
+            margin-top: 15px;
+            text-align: center;
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        #gameOver {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            display: none;
+        }
+
+        #gameOver h2 {
+            color: #FF4444;
+            margin-bottom: 20px;
+        }
+
+        #restartBtn {
+            background: #FFD700;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        #restartBtn:hover {
+            background: #FFC000;
+        }
+    </style>
+</head>
+<body>
+    <h1>&#x5766;&#x514B;&#x5927;&#x6218;</h1>
+
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+        <div id="gameOver">
+            <h2>&#x6E38;&#x620F;&#x7ED3;&#x675F;</h2>
+            <p id="finalScore">&#x6700;&#x7EC8;&#x5F97;&#x5206;: 0</p>
+            <button id="restartBtn">&#x91CD;&#x65B0;&#x5F00;&#x59CB;</button>
+        </div>
+    </div>
+
+    <div id="gameInfo">
+        <span>&#x751F;&#x547D;: <span id="lives">3</span></span>
+        <span>&#x5F97;&#x5206;: <span id="score">0</span></span>
+        <span>&#x6C34;&#x5E73;: <span id="level">1</span></span>
+        <span>&#x654C;&#x4EBA;: <span id="enemiesLeft">0</span></span>
+    </div>
+
+    <div id="controls">
+        <p>&#x63A7;&#x5236;&#x65B9;&#x5F0F;: WASD&#x79FB;&#x52A8; | &#x7A7A;&#x683C;&#x53D1;&#x5C04; | R&#x91CD;&#x65B0;&#x5F00;&#x59CB;</p>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
